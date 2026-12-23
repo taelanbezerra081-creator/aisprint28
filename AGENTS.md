@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack Start file routes with shared AI Sprint UI in src/components/sprint; keep reusable program data and rule functions in src/lib to avoid route-module splitting issues.
+- Keep all demo state in a hydrated React context backed by localStorage, as explicitly requested; this app does not authenticate users, send email, call AI models, or process payments.

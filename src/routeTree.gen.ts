@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AnalysisRouteImport } from './routes/analysis'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as LessonsRouteImport } from './routes/lessons'
+import { Route as OfferRouteImport } from './routes/offer'
+import { Route as PromptsRouteImport } from './routes/prompts'
+import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as ResultRouteImport } from './routes/result'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as LessonDayRouteImport } from './routes/lesson.$day'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysisRoute = AnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsRoute = LessonsRouteImport.update({
+  id: '/lessons',
+  path: '/lessons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfferRoute = OfferRouteImport.update({
+  id: '/offer',
+  path: '/offer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptsRoute = PromptsRouteImport.update({
+  id: '/prompts',
+  path: '/prompts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultRoute = ResultRouteImport.update({
+  id: '/result',
+  path: '/result',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonDayRoute = LessonDayRouteImport.update({
+  id: '/lesson/$day',
+  path: '/lesson/$day',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/analysis': typeof AnalysisRoute
+  '/home': typeof HomeRoute
+  '/lessons': typeof LessonsRoute
+  '/offer': typeof OfferRoute
+  '/prompts': typeof PromptsRoute
+  '/quiz': typeof QuizRoute
+  '/result': typeof ResultRoute
+  '/signin': typeof SigninRoute
+  '/lesson/$day': typeof LessonDayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/analysis': typeof AnalysisRoute
+  '/home': typeof HomeRoute
+  '/lessons': typeof LessonsRoute
+  '/offer': typeof OfferRoute
+  '/prompts': typeof PromptsRoute
+  '/quiz': typeof QuizRoute
+  '/result': typeof ResultRoute
+  '/signin': typeof SigninRoute
+  '/lesson/$day': typeof LessonDayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/analysis': typeof AnalysisRoute
+  '/home': typeof HomeRoute
+  '/lessons': typeof LessonsRoute
+  '/offer': typeof OfferRoute
+  '/prompts': typeof PromptsRoute
+  '/quiz': typeof QuizRoute
+  '/result': typeof ResultRoute
+  '/signin': typeof SigninRoute
+  '/lesson/$day': typeof LessonDayRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/analysis'
+    | '/home'
+    | '/lessons'
+    | '/offer'
+    | '/prompts'
+    | '/quiz'
+    | '/result'
+    | '/signin'
+    | '/lesson/$day'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/account'
+    | '/analysis'
+    | '/home'
+    | '/lessons'
+    | '/offer'
+    | '/prompts'
+    | '/quiz'
+    | '/result'
+    | '/signin'
+    | '/lesson/$day'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/analysis'
+    | '/home'
+    | '/lessons'
+    | '/offer'
+    | '/prompts'
+    | '/quiz'
+    | '/result'
+    | '/signin'
+    | '/lesson/$day'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AnalysisRoute: typeof AnalysisRoute
+  HomeRoute: typeof HomeRoute
+  LessonsRoute: typeof LessonsRoute
+  OfferRoute: typeof OfferRoute
+  PromptsRoute: typeof PromptsRoute
+  QuizRoute: typeof QuizRoute
+  ResultRoute: typeof ResultRoute
+  SigninRoute: typeof SigninRoute
+  LessonDayRoute: typeof LessonDayRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analysis': {
+      id: '/analysis'
+      path: '/analysis'
+      fullPath: '/analysis'
+      preLoaderRoute: typeof AnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons': {
+      id: '/lessons'
+      path: '/lessons'
+      fullPath: '/lessons'
+      preLoaderRoute: typeof LessonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offer': {
+      id: '/offer'
+      path: '/offer'
+      fullPath: '/offer'
+      preLoaderRoute: typeof OfferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompts': {
+      id: '/prompts'
+      path: '/prompts'
+      fullPath: '/prompts'
+      preLoaderRoute: typeof PromptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/result': {
+      id: '/result'
+      path: '/result'
+      fullPath: '/result'
+      preLoaderRoute: typeof ResultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lesson/$day': {
+      id: '/lesson/$day'
+      path: '/lesson/$day'
+      fullPath: '/lesson/$day'
+      preLoaderRoute: typeof LessonDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AnalysisRoute: AnalysisRoute,
+  HomeRoute: HomeRoute,
+  LessonsRoute: LessonsRoute,
+  OfferRoute: OfferRoute,
+  PromptsRoute: PromptsRoute,
+  QuizRoute: QuizRoute,
+  ResultRoute: ResultRoute,
+  SigninRoute: SigninRoute,
+  LessonDayRoute: LessonDayRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
