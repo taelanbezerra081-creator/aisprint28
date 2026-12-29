@@ -19,7 +19,18 @@ import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ResultRouteImport } from './routes/result'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as EsIndexRouteImport } from './routes/es/index'
+import { Route as EsAccountRouteImport } from './routes/es/account'
+import { Route as EsAnalysisRouteImport } from './routes/es/analysis'
+import { Route as EsHomeRouteImport } from './routes/es/home'
+import { Route as EsLessonsRouteImport } from './routes/es/lessons'
+import { Route as EsOfferRouteImport } from './routes/es/offer'
+import { Route as EsPromptsRouteImport } from './routes/es/prompts'
+import { Route as EsQuizRouteImport } from './routes/es/quiz'
+import { Route as EsResultRouteImport } from './routes/es/result'
+import { Route as EsSigninRouteImport } from './routes/es/signin'
 import { Route as LessonDayRouteImport } from './routes/lesson.$day'
+import { Route as EsLessonDayRouteImport } from './routes/es/lesson.$day'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -71,9 +82,64 @@ const SigninRoute = SigninRouteImport.update({
   path: '/signin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/es/',
+  path: '/es/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsAccountRoute = EsAccountRouteImport.update({
+  id: '/es/account',
+  path: '/es/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsAnalysisRoute = EsAnalysisRouteImport.update({
+  id: '/es/analysis',
+  path: '/es/analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsHomeRoute = EsHomeRouteImport.update({
+  id: '/es/home',
+  path: '/es/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsLessonsRoute = EsLessonsRouteImport.update({
+  id: '/es/lessons',
+  path: '/es/lessons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsOfferRoute = EsOfferRouteImport.update({
+  id: '/es/offer',
+  path: '/es/offer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsPromptsRoute = EsPromptsRouteImport.update({
+  id: '/es/prompts',
+  path: '/es/prompts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsQuizRoute = EsQuizRouteImport.update({
+  id: '/es/quiz',
+  path: '/es/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsResultRoute = EsResultRouteImport.update({
+  id: '/es/result',
+  path: '/es/result',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsSigninRoute = EsSigninRouteImport.update({
+  id: '/es/signin',
+  path: '/es/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonDayRoute = LessonDayRouteImport.update({
   id: '/lesson/$day',
   path: '/lesson/$day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsLessonDayRoute = EsLessonDayRouteImport.update({
+  id: '/es/lesson/$day',
+  path: '/es/lesson/$day',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -88,7 +154,18 @@ export interface FileRoutesByFullPath {
   '/quiz': typeof QuizRoute
   '/result': typeof ResultRoute
   '/signin': typeof SigninRoute
+  '/es/account': typeof EsAccountRoute
+  '/es/analysis': typeof EsAnalysisRoute
+  '/es/home': typeof EsHomeRoute
+  '/es/lessons': typeof EsLessonsRoute
+  '/es/offer': typeof EsOfferRoute
+  '/es/prompts': typeof EsPromptsRoute
+  '/es/quiz': typeof EsQuizRoute
+  '/es/result': typeof EsResultRoute
+  '/es/signin': typeof EsSigninRoute
   '/lesson/$day': typeof LessonDayRoute
+  '/es/': typeof EsIndexRoute
+  '/es/lesson/$day': typeof EsLessonDayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,7 +178,18 @@ export interface FileRoutesByTo {
   '/quiz': typeof QuizRoute
   '/result': typeof ResultRoute
   '/signin': typeof SigninRoute
+  '/es/account': typeof EsAccountRoute
+  '/es/analysis': typeof EsAnalysisRoute
+  '/es/home': typeof EsHomeRoute
+  '/es/lessons': typeof EsLessonsRoute
+  '/es/offer': typeof EsOfferRoute
+  '/es/prompts': typeof EsPromptsRoute
+  '/es/quiz': typeof EsQuizRoute
+  '/es/result': typeof EsResultRoute
+  '/es/signin': typeof EsSigninRoute
   '/lesson/$day': typeof LessonDayRoute
+  '/es': typeof EsIndexRoute
+  '/es/lesson/$day': typeof EsLessonDayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -115,7 +203,18 @@ export interface FileRoutesById {
   '/quiz': typeof QuizRoute
   '/result': typeof ResultRoute
   '/signin': typeof SigninRoute
+  '/es/account': typeof EsAccountRoute
+  '/es/analysis': typeof EsAnalysisRoute
+  '/es/home': typeof EsHomeRoute
+  '/es/lessons': typeof EsLessonsRoute
+  '/es/offer': typeof EsOfferRoute
+  '/es/prompts': typeof EsPromptsRoute
+  '/es/quiz': typeof EsQuizRoute
+  '/es/result': typeof EsResultRoute
+  '/es/signin': typeof EsSigninRoute
   '/lesson/$day': typeof LessonDayRoute
+  '/es/': typeof EsIndexRoute
+  '/es/lesson/$day': typeof EsLessonDayRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -130,7 +229,18 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/result'
     | '/signin'
+    | '/es/account'
+    | '/es/analysis'
+    | '/es/home'
+    | '/es/lessons'
+    | '/es/offer'
+    | '/es/prompts'
+    | '/es/quiz'
+    | '/es/result'
+    | '/es/signin'
     | '/lesson/$day'
+    | '/es/'
+    | '/es/lesson/$day'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -143,7 +253,18 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/result'
     | '/signin'
+    | '/es/account'
+    | '/es/analysis'
+    | '/es/home'
+    | '/es/lessons'
+    | '/es/offer'
+    | '/es/prompts'
+    | '/es/quiz'
+    | '/es/result'
+    | '/es/signin'
     | '/lesson/$day'
+    | '/es'
+    | '/es/lesson/$day'
   id:
     | '__root__'
     | '/'
@@ -156,7 +277,18 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/result'
     | '/signin'
+    | '/es/account'
+    | '/es/analysis'
+    | '/es/home'
+    | '/es/lessons'
+    | '/es/offer'
+    | '/es/prompts'
+    | '/es/quiz'
+    | '/es/result'
+    | '/es/signin'
     | '/lesson/$day'
+    | '/es/'
+    | '/es/lesson/$day'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -170,7 +302,18 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   ResultRoute: typeof ResultRoute
   SigninRoute: typeof SigninRoute
+  EsAccountRoute: typeof EsAccountRoute
+  EsAnalysisRoute: typeof EsAnalysisRoute
+  EsHomeRoute: typeof EsHomeRoute
+  EsLessonsRoute: typeof EsLessonsRoute
+  EsOfferRoute: typeof EsOfferRoute
+  EsPromptsRoute: typeof EsPromptsRoute
+  EsQuizRoute: typeof EsQuizRoute
+  EsResultRoute: typeof EsResultRoute
+  EsSigninRoute: typeof EsSigninRoute
   LessonDayRoute: typeof LessonDayRoute
+  EsIndexRoute: typeof EsIndexRoute
+  EsLessonDayRoute: typeof EsLessonDayRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -245,11 +388,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SigninRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/': {
+      id: '/es/'
+      path: '/es'
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/account': {
+      id: '/es/account'
+      path: '/es/account'
+      fullPath: '/es/account'
+      preLoaderRoute: typeof EsAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/analysis': {
+      id: '/es/analysis'
+      path: '/es/analysis'
+      fullPath: '/es/analysis'
+      preLoaderRoute: typeof EsAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/home': {
+      id: '/es/home'
+      path: '/es/home'
+      fullPath: '/es/home'
+      preLoaderRoute: typeof EsHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/lessons': {
+      id: '/es/lessons'
+      path: '/es/lessons'
+      fullPath: '/es/lessons'
+      preLoaderRoute: typeof EsLessonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/offer': {
+      id: '/es/offer'
+      path: '/es/offer'
+      fullPath: '/es/offer'
+      preLoaderRoute: typeof EsOfferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/prompts': {
+      id: '/es/prompts'
+      path: '/es/prompts'
+      fullPath: '/es/prompts'
+      preLoaderRoute: typeof EsPromptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/quiz': {
+      id: '/es/quiz'
+      path: '/es/quiz'
+      fullPath: '/es/quiz'
+      preLoaderRoute: typeof EsQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/result': {
+      id: '/es/result'
+      path: '/es/result'
+      fullPath: '/es/result'
+      preLoaderRoute: typeof EsResultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/signin': {
+      id: '/es/signin'
+      path: '/es/signin'
+      fullPath: '/es/signin'
+      preLoaderRoute: typeof EsSigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lesson/$day': {
       id: '/lesson/$day'
       path: '/lesson/$day'
       fullPath: '/lesson/$day'
       preLoaderRoute: typeof LessonDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/lesson/$day': {
+      id: '/es/lesson/$day'
+      path: '/es/lesson/$day'
+      fullPath: '/es/lesson/$day'
+      preLoaderRoute: typeof EsLessonDayRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -266,7 +486,18 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   ResultRoute: ResultRoute,
   SigninRoute: SigninRoute,
+  EsAccountRoute: EsAccountRoute,
+  EsAnalysisRoute: EsAnalysisRoute,
+  EsHomeRoute: EsHomeRoute,
+  EsLessonsRoute: EsLessonsRoute,
+  EsOfferRoute: EsOfferRoute,
+  EsPromptsRoute: EsPromptsRoute,
+  EsQuizRoute: EsQuizRoute,
+  EsResultRoute: EsResultRoute,
+  EsSigninRoute: EsSigninRoute,
   LessonDayRoute: LessonDayRoute,
+  EsIndexRoute: EsIndexRoute,
+  EsLessonDayRoute: EsLessonDayRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
