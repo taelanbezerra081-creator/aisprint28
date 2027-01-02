@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, BookOpen, CalendarDays, Check, Clock3, Sparkles } from 'lucide-react';
+import { useEffect } from 'react';
 import { PublicLayout, Ready } from '@/components/sprint/shared';
 import { useSprint } from '@/components/sprint/store';
+import { trackLeadOnce } from '@/lib/fbpixel';
 import { completionDate, formatDate, lessons, pageHead } from '@/lib/program';
 export const Route = createFileRoute('/result')({ head: () => pageHead('Your plan is ready', 'A personalized 28-day path to practical AI skills.'), component: Result });
 function Result() {
+  // Quiz completed and the personalized plan is on screen: fire Meta Pixel Lead (once per session).
+  useEffect(() => { trackLeadOnce(); }, []);
   const { answers, track } = useSprint();
   const name = typeof answers['name'] === 'string' ? answers['name'].trim() || 'Learner' : 'Learner';
   const time = typeof answers['q4'] === 'string' ? answers['q4'] : '5 minutes';
